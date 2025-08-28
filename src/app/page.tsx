@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { InvoiceItem } from '@/types/invoice';
 import { getInvoiceSummary } from './actions';
-import { Plus, Printer, Trash2, Upload } from 'lucide-react';
+import { Plus, Printer, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const fmt = (n: number) => Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -49,7 +49,6 @@ export default function InvoicePage() {
   const [summaryInWords, setSummaryInWords] = useState('Zero Rupees Only');
   
   const [isPending, startTransition] = useTransition();
-  const logoInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let sumQty = 0, sumTaxable = 0, sumIgst = 0, sumTotal = 0;
@@ -87,13 +86,6 @@ export default function InvoicePage() {
 
   const removeRow = (id: string) => {
     setItems(items.filter(item => item.id !== id));
-  };
-  
-  const handleLogoUpload = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setLogo(URL.createObjectURL(file));
-    }
   };
 
   return (
@@ -216,8 +208,6 @@ export default function InvoicePage() {
         <div className="flex gap-2 my-2.5 no-print">
           <Button onClick={addRow}><Plus className="w-4 h-4 mr-2" />Add Item</Button>
           <Button onClick={() => window.print()} variant="secondary"><Printer className="w-4 h-4 mr-2" />Print</Button>
-          <Button onClick={() => logoInputRef.current?.click()} variant="outline"><Upload className="w-4 h-4 mr-2"/>Upload Logo</Button>
-          <input id="logoInput" type="file" accept="image/*" className="hidden" ref={logoInputRef} onChange={handleLogoUpload}/>
         </div>
         
         <div className="grid grid-cols-[1fr_330px] border border-black mt-2">
