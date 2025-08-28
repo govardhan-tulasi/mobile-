@@ -4,5 +4,4 @@ export interface InvoiceItem {
   qty: number | string;
   rate: number | string;
   tax: number | string;
-  imei?: string;
 }

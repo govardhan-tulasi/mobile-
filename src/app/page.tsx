@@ -12,8 +12,8 @@ import { Plus, Printer, Trash2 } from 'lucide-react';
 const fmt = (n: number) => Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const initialItems: InvoiceItem[] = [
-  { id: crypto.randomUUID(), name: 'iPhone 15 Pro Max', imei: '234534565432567', qty: 1, rate: 180000, tax: 18 },
-  { id: crypto.randomUUID(), name: '20W USB-C Power Adapter', imei: '', qty: 1, rate: 2000, tax: 18 },
+  { id: crypto.randomUUID(), name: 'iPhone 15 Pro Max', qty: 1, rate: 180000, tax: 18 },
+  { id: crypto.randomUUID(), name: '20W USB-C Power Adapter', qty: 1, rate: 2000, tax: 18 },
 ];
 
 export default function InvoicePage() {
@@ -74,12 +74,12 @@ export default function InvoicePage() {
     });
   }, [items]);
   
-  const handleItemChange = (id: string, field: keyof InvoiceItem, value: string | number) => {
+  const handleItemChange = (id: string, field: keyof Omit<InvoiceItem, 'id'>, value: string | number) => {
     setItems(items.map(item => item.id === id ? { ...item, [field]: value } : item));
   };
   
   const addRow = () => {
-    setItems([...items, { id: crypto.randomUUID(), name: '', qty: 1, rate: 0, tax: 18, imei: '' }]);
+    setItems([...items, { id: crypto.randomUUID(), name: '', qty: 1, rate: 0, tax: 18 }]);
   };
 
   const removeRow = (id: string) => {
@@ -158,7 +158,7 @@ export default function InvoicePage() {
           <thead>
             <tr className="bg-blue-100">
               <th className="w-[34px] border border-black p-1.5 font-bold text-center">Sr. No.</th>
-              <th className="w-[350px] border border-black p-1.5 font-bold text-center">Description</th>
+              <th className="w-[250px] border border-black p-1.5 font-bold text-center">Description</th>
               <th className="w-[64px] border border-black p-1.5 font-bold text-center">Qty</th>
               <th className="w-[110px] border border-black p-1.5 font-bold text-center">Rate</th>
               <th className="w-[58px] border border-black p-1.5 font-bold text-center">IGST %</th>
@@ -178,7 +178,6 @@ export default function InvoicePage() {
                 <td className="text-center border border-black p-1.5">{i + 1}</td>
                 <td className="border border-black p-1.5">
                   <Textarea value={item.name} onChange={e => handleItemChange(item.id, 'name', e.target.value)} placeholder="Item name" className="p-1 text-sm editable-field" rows={1} />
-                  <Input value={item.imei} onChange={e => handleItemChange(item.id, 'imei', e.target.value)} placeholder="IMEI (optional)" className="p-1 mt-1 text-xs editable-field" />
                 </td>
                 <td className="border border-black p-1.5"><Input type="number" value={item.qty} onChange={e => handleItemChange(item.id, 'qty', e.target.value)} className="w-full text-center editable-field" /></td>
                 <td className="border border-black p-1.5"><Input type="number" value={item.rate} onChange={e => handleItemChange(item.id, 'rate', e.target.value)} className="w-full text-right editable-field" /></td>
