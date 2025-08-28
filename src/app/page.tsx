@@ -220,7 +220,7 @@ export default function InvoicePage() {
               <td colSpan={2} className="font-bold text-right border border-black p-1.5">Total</td>
               <td className="font-bold text-center border border-black p-1.5">{totals.qty}</td>
               <td className="border border-black p-1.5"></td>
-              <td className="font-bold text-right border border-black p-1.5">{fmt(totals.taxable)}</td>
+              <td className="font-bold text-right border border-black p-1.5"></td>
               <td className="font-bold text-right border border-black p-1.5">{fmt(totals.igst)}</td>
               <td className="font-bold text-right border border-black p-1.5">{fmt(totals.total)}</td>
               <td className="border border-black p-1.5 no-print"></td>
