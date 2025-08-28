@@ -158,7 +158,7 @@ export default function InvoicePage() {
           <thead>
             <tr className="bg-blue-100">
               <th className="w-[34px] border border-black p-1.5 font-bold text-center">Sr. No.</th>
-              <th className="border border-black p-1.5 font-bold text-center">Name of Product / Service</th>
+              <th className="w-[300px] border border-black p-1.5 font-bold text-center">Description</th>
               <th className="w-[78px] border border-black p-1.5 font-bold text-center">HSN/SAC</th>
               <th className="w-[64px] border border-black p-1.5 font-bold text-center">Qty</th>
               <th className="w-[110px] border border-black p-1.5 font-bold text-center">Rate</th>
