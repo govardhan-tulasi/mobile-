@@ -189,8 +189,8 @@ export default function InvoicePage() {
               <th className="w-[64px] border border-black p-1.5 font-bold text-center">Qty</th>
               <th className="w-[110px] border border-black p-1.5 font-bold text-center">Rate</th>
               <th className="w-[58px] border border-black p-1.5 font-bold text-center">IGST %</th>
-              <th className="w-[120px] border border-black p-1.5 font-bold text-center">Amount</th>
-              <th className="w-[120px] border border-black p-1.5 font-bold text-center">Total</th>
+              <th className="w-[100px] border border-black p-1.5 font-bold text-center">Amount</th>
+              <th className="w-[100px] border border-black p-1.5 font-bold text-center">Total</th>
               <th className="w-[42px] border border-black p-1.5 font-bold text-center no-print"></th>
             </tr>
           </thead>
