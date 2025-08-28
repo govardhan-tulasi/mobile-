@@ -85,6 +85,10 @@ export default function InvoicePage() {
   const removeRow = (id: string) => {
     setItems(items.filter(item => item.id !== id));
   };
+  
+  const handlePrint = () => {
+    window.print();
+  };
 
   return (
     <div className="bg-white text-black">
@@ -205,7 +209,7 @@ export default function InvoicePage() {
 
         <div className="flex gap-2 my-2.5 no-print">
           <Button onClick={addRow}><Plus className="w-4 h-4 mr-2" />Add Item</Button>
-          <Button onClick={() => window.print()} variant="secondary"><Printer className="w-4 h-4 mr-2" />Print</Button>
+          <Button onClick={handlePrint} variant="secondary"><Printer className="w-4 h-4 mr-2" />Print</Button>
         </div>
         
         <div className="grid grid-cols-[1fr_330px] border border-black mt-2">
