@@ -12,8 +12,8 @@ import { Plus, Printer, Trash2 } from 'lucide-react';
 const fmt = (n: number) => Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const initialItems: InvoiceItem[] = [
-  { id: crypto.randomUUID(), name: 'iPhone 15 Pro Max', imei: '234534565432567', hsn: '8517', qty: 1, rate: 180000, tax: 18 },
-  { id: crypto.randomUUID(), name: '20W USB-C Power Adapter', imei: '', hsn: '8517', qty: 1, rate: 2000, tax: 18 },
+  { id: crypto.randomUUID(), name: 'iPhone 15 Pro Max', imei: '234534565432567', qty: 1, rate: 180000, tax: 18 },
+  { id: crypto.randomUUID(), name: '20W USB-C Power Adapter', imei: '', qty: 1, rate: 2000, tax: 18 },
 ];
 
 export default function InvoicePage() {
@@ -79,7 +79,7 @@ export default function InvoicePage() {
   };
   
   const addRow = () => {
-    setItems([...items, { id: crypto.randomUUID(), name: '', hsn: '', qty: 1, rate: 0, tax: 18, imei: '' }]);
+    setItems([...items, { id: crypto.randomUUID(), name: '', qty: 1, rate: 0, tax: 18, imei: '' }]);
   };
 
   const removeRow = (id: string) => {
@@ -158,11 +158,9 @@ export default function InvoicePage() {
           <thead>
             <tr className="bg-blue-100">
               <th className="w-[34px] border border-black p-1.5 font-bold text-center">Sr. No.</th>
-              <th className="w-[300px] border border-black p-1.5 font-bold text-center">Description</th>
-              <th className="w-[78px] border border-black p-1.5 font-bold text-center">HSN/SAC</th>
+              <th className="w-[450px] border border-black p-1.5 font-bold text-center">Description</th>
               <th className="w-[64px] border border-black p-1.5 font-bold text-center">Qty</th>
               <th className="w-[110px] border border-black p-1.5 font-bold text-center">Rate</th>
-              <th className="w-[120px] border border-black p-1.5 font-bold text-center">Taxable Value</th>
               <th className="w-[58px] border border-black p-1.5 font-bold text-center">IGST %</th>
               <th className="w-[120px] border border-black p-1.5 font-bold text-center">Amount</th>
               <th className="w-[120px] border border-black p-1.5 font-bold text-center">Total</th>
@@ -182,10 +180,8 @@ export default function InvoicePage() {
                   <Textarea value={item.name} onChange={e => handleItemChange(item.id, 'name', e.target.value)} placeholder="Item name" className="p-1 text-sm editable-field" rows={1} />
                   <Input value={item.imei} onChange={e => handleItemChange(item.id, 'imei', e.target.value)} placeholder="IMEI (optional)" className="p-1 mt-1 text-xs editable-field" />
                 </td>
-                <td className="border border-black p-1.5"><Input value={item.hsn} onChange={e => handleItemChange(item.id, 'hsn', e.target.value)} className="w-full text-center editable-field" /></td>
                 <td className="border border-black p-1.5"><Input type="number" value={item.qty} onChange={e => handleItemChange(item.id, 'qty', e.target.value)} className="w-full text-center editable-field" /></td>
                 <td className="border border-black p-1.5"><Input type="number" value={item.rate} onChange={e => handleItemChange(item.id, 'rate', e.target.value)} className="w-full text-right editable-field" /></td>
-                <td className="text-right border border-black p-1.5">{fmt(taxable)}</td>
                 <td className="border border-black p-1.5"><Input type="number" value={item.tax} onChange={e => handleItemChange(item.id, 'tax', e.target.value)} className="w-full text-center editable-field" /></td>
                 <td className="text-right border border-black p-1.5">{fmt(igst)}</td>
                 <td className="text-right border border-black p-1.5">{fmt(total)}</td>
@@ -195,11 +191,10 @@ export default function InvoicePage() {
           </tbody>
           <tfoot>
             <tr>
-              <td colSpan={3} className="font-bold text-right border border-black p-1.5">Total</td>
+              <td colSpan={2} className="font-bold text-right border border-black p-1.5">Total</td>
               <td className="font-bold text-center border border-black p-1.5">{totals.qty}</td>
               <td className="border border-black p-1.5"></td>
               <td className="font-bold text-right border border-black p-1.5">{fmt(totals.taxable)}</td>
-              <td className="border border-black p-1.5"></td>
               <td className="font-bold text-right border border-black p-1.5">{fmt(totals.igst)}</td>
               <td className="font-bold text-right border border-black p-1.5">{fmt(totals.total)}</td>
               <td className="border border-black p-1.5 no-print"></td>
