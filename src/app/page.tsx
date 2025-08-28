@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useTransition, ChangeEvent } from 'react';
+import React, { useState, useEffect, useTransition } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,7 +8,6 @@ import { Textarea } from '@/components/ui/textarea';
 import type { InvoiceItem } from '@/types/invoice';
 import { getInvoiceSummary } from './actions';
 import { Plus, Printer, Trash2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 const fmt = (n: number) => Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -41,7 +40,6 @@ export default function InvoicePage() {
   const [bankAcc, setBankAcc] = useState('2715500356');
   const [bankIfsc, setBankIfsc] = useState('ICIC045F');
   const [bankUpi, setBankUpi] = useState('ifox@icici');
-  const [qrCode, setQrCode] = useState('https://picsum.photos/110/110');
 
   // Items and Totals
   const [items, setItems] = useState<InvoiceItem[]>(initialItems);
@@ -239,10 +237,6 @@ export default function InvoicePage() {
                     <div className="mt-1.5"><label className='font-bold'>Acc. Number</label><Input value={bankAcc} onChange={e => setBankAcc(e.target.value)} className="editable-field font-code" /></div>
                     <div className="mt-1.5"><label className='font-bold'>IFSC</label><Input value={bankIfsc} onChange={e => setBankIfsc(e.target.value)} className="editable-field font-code" /></div>
                     <div className="mt-1.5"><label className='font-bold'>UPI ID</label><Input value={bankUpi} onChange={e => setBankUpi(e.target.value)} className="editable-field" /></div>
-                </div>
-                <div className="flex flex-col items-center justify-center gap-3 shrink-0">
-                  <Image id="qr" src={qrCode} alt="QR Code" width={110} height={110} className="object-cover border border-black" data-ai-hint="payment QR" />
-                  <b className="text-sm">Pay using UPI</b>
                 </div>
               </div>
             </div>
