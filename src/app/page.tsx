@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useTransition } from 'react';
+import React, { useState, useEffect, useTransition, useRef } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { InvoiceItem } from '@/types/invoice';
 import { getInvoiceSummary } from './actions';
-import { Plus, Printer, Trash2 } from 'lucide-react';
+import { Plus, Printer, Trash2, Upload } from 'lucide-react';
 
 const fmt = (n: number) => Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -24,6 +24,8 @@ export default function InvoicePage() {
   const [shopContact, setShopContact] = useState('Maharashtra - 400001 • Ph: 111 2222 3333');
   const [slogan, setSlogan] = useState('Get All Your Desired Smart Phones From Apple To Vivo On Huge Discounts And Easy EMI');
   const [gstin, setGstin] = useState('26CORPP9399N1ZA');
+  
+  const logoInputRef = useRef<HTMLInputElement>(null);
 
   // Customer & Invoice Details State
   const [custName, setCustName] = useState('Ronak Panchal');
@@ -89,13 +91,42 @@ export default function InvoicePage() {
   const handlePrint = () => {
     window.print();
   };
+  
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setLogo(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   return (
     <div className="bg-white text-black">
       <div className="A4 shadow-lg border border-gray-200">
         <header className="flex items-center gap-4 border-b-2 border-black pb-2.5 mb-2">
           <div className="flex items-center gap-3 grow">
-            <Image id="logo" alt="Logo" src={logo} width={130} height={70} style={{ height: '60px', objectFit: 'contain' }} data-ai-hint="logo placeholder" />
+            <div className="relative group/logo">
+              <Image id="logo" alt="Logo" src={logo} width={130} height={70} style={{ height: '60px', objectFit: 'contain' }} data-ai-hint="logo placeholder" />
+              <Button
+                size="icon"
+                variant="outline"
+                className="absolute inset-0 w-full h-full bg-black/50 text-white opacity-0 group-hover/logo:opacity-100 transition-opacity no-print"
+                onClick={() => logoInputRef.current?.click()}
+              >
+                <Upload className="w-6 h-6" />
+                <span className="sr-only">Upload Logo</span>
+              </Button>
+              <input
+                type="file"
+                ref={logoInputRef}
+                onChange={handleLogoUpload}
+                className="hidden"
+                accept="image/*"
+              />
+            </div>
             <div className="grow">
               <Input value={shopName} onChange={e => setShopName(e.target.value)} className="h-auto p-0 text-2xl font-bold border-none rounded-none font-headline text-primary focus-visible:ring-0" />
               <div className="text-gray-600 text-[12px]">
