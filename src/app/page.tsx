@@ -135,10 +135,6 @@ export default function InvoicePage() {
               </div>
             </div>
           </div>
-          <div className="flex">
-            <Image data-ai-hint="apple brand" src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Apple_logo_black.svg" alt="Apple Logo" width={22} height={22} className="h-[22px] ml-1.5 opacity-80" />
-            <Image data-ai-hint="samsung brand" src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Samsung_logo_blue.svg" alt="Samsung Logo" width={70} height={22} className="h-[22px] ml-1.5 opacity-80" />
-          </div>
         </header>
         <div className="py-1.5 my-1.5 text-center text-xs border-t border-b border-black">
           <Input value={slogan} onChange={e => setSlogan(e.target.value)} className="h-auto p-0 text-center border-none rounded-none focus-visible:ring-0" />
