@@ -108,8 +108,8 @@ export default function InvoicePage() {
       <div className="A4 shadow-lg border border-gray-200">
         <header className="flex items-center gap-4 border-b-2 border-black pb-2.5 mb-2">
           <div className="flex items-center gap-3 grow">
-            <div className="relative group/logo">
-              <Image id="logo" alt="Logo" src={logo} width={130} height={70} style={{ height: '60px', objectFit: 'contain' }} data-ai-hint="logo placeholder" />
+            <div className="relative group/logo w-[130px] h-[60px]">
+              <Image id="logo" alt="Logo" src={logo} fill style={{ objectFit: 'contain' }} data-ai-hint="logo placeholder" />
               <Button
                 size="icon"
                 variant="outline"
