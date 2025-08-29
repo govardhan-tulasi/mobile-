@@ -211,13 +211,15 @@ export default function InvoicePage() {
           <tfoot>
             <tr className="bg-secondary">
                 <td colSpan={3} className="font-bold text-right border border-gray-300 p-2 border-x">
+                  <div className="flex items-center justify-end">
                     Add: IGST @ 
                     <Input 
                         type="number" 
                         value={igstPercentage} 
                         onChange={e => setIgstPercentage(parseFloat(e.target.value) || 0)} 
-                        className="w-16 text-center editable-field inline-block ml-2" 
+                        className="w-16 text-center editable-field inline-block ml-2 mr-1 h-auto p-1" 
                     /> %
+                  </div>
                 </td>
                 <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">{fmt(totals.igst)}</td>
                 <td className="border border-gray-300 p-2 no-print"></td>
@@ -297,5 +299,7 @@ export default function InvoicePage() {
     
 
 
+
+    
 
     
