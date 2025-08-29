@@ -12,8 +12,8 @@ import { Plus, Printer, Trash2, Upload } from 'lucide-react';
 const fmt = (n: number) => Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const initialItems: InvoiceItem[] = [
-  { id: crypto.randomUUID(), name: 'iPhone 15 Pro Max', qty: 1, rate: 180000, tax: 18 },
-  { id: crypto.randomUUID(), name: '20W USB-C Power Adapter', qty: 1, rate: 2000, tax: 18 },
+  { id: crypto.randomUUID(), name: 'iPhone 15 Pro Max', qty: 1, rate: 180000 },
+  { id: crypto.randomUUID(), name: '20W USB-C Power Adapter', qty: 1, rate: 2000 },
 ];
 
 export default function InvoicePage() {
@@ -45,43 +45,42 @@ export default function InvoicePage() {
 
   // Items and Totals
   const [items, setItems] = useState<InvoiceItem[]>(initialItems);
+  const [igstPercentage, setIgstPercentage] = useState(18);
   const [totals, setTotals] = useState({ qty: 0, taxable: 0, igst: 0, total: 0 });
   const [summaryInWords, setSummaryInWords] = useState('Zero Rupees Only');
   
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    let sumQty = 0, sumTaxable = 0, sumIgst = 0, sumTotal = 0;
+    let sumQty = 0, sumTaxable = 0;
 
     items.forEach(item => {
       const qty = Number(item.qty) || 0;
       const rate = Number(item.rate) || 0;
-      const taxp = Number(item.tax) || 0;
-
+      
       const taxable = qty * rate;
-      const igst = taxable * (taxp / 100);
-      const total = taxable + igst;
 
       sumQty += qty;
       sumTaxable += taxable;
-      sumIgst += igst;
-      sumTotal += total;
     });
+    
+    const igst = sumTaxable * (Number(igstPercentage) / 100);
+    const sumTotal = sumTaxable + igst;
 
-    setTotals({ qty: sumQty, taxable: sumTaxable, igst: sumIgst, total: sumTotal });
+    setTotals({ qty: sumQty, taxable: sumTaxable, igst: igst, total: sumTotal });
 
     startTransition(async () => {
       const summary = await getInvoiceSummary(sumTotal);
       setSummaryInWords(summary);
     });
-  }, [items]);
+  }, [items, igstPercentage]);
   
   const handleItemChange = (id: string, field: keyof Omit<InvoiceItem, 'id'>, value: string | number) => {
     setItems(items.map(item => item.id === id ? { ...item, [field]: value } : item));
   };
   
   const addRow = () => {
-    setItems([...items, { id: crypto.randomUUID(), name: '', qty: 1, rate: 0, tax: 18 }]);
+    setItems([...items, { id: crypto.randomUUID(), name: '', qty: 1, rate: 0 }]);
   };
 
   const removeRow = (id: string) => {
@@ -109,7 +108,7 @@ export default function InvoicePage() {
         <header className="flex items-center gap-4 border-b-2 border-gray-800 pb-2.5 mb-2">
           <div className="flex items-center gap-4 grow">
             <div className="relative group/logo w-[130px] h-[70px]">
-              <Image id="logo" alt="Logo" src={logo} fill style={{ objectFit: 'contain' }} data-ai-hint="logo placeholder" />
+              <Image id="logo" alt="Logo" src={logo} layout="fill" objectFit="contain" data-ai-hint="logo placeholder" />
               <Button
                 size="icon"
                 variant="outline"
@@ -185,19 +184,16 @@ export default function InvoicePage() {
           <thead>
             <tr className="bg-secondary">
               <th className="w-[40px] border border-gray-300 p-2 font-bold text-center">S.No</th>
-              <th className="w-[200px] border border-gray-300 p-2 font-bold text-left">Description</th>
+              <th className="w-[300px] border border-gray-300 p-2 font-bold text-left">Description</th>
               <th className="w-[64px] border border-gray-300 p-2 font-bold text-center">Qty</th>
               <th className="w-[110px] border border-gray-300 p-2 font-bold text-center">Rate</th>
-              <th className="w-[100px] border border-gray-300 p-2 font-bold text-right">Amount</th>
-              <th className="w-[100px] border border-gray-300 p-2 font-bold text-right">Total</th>
+              <th className="w-[120px] border border-gray-300 p-2 font-bold text-right">Amount</th>
               <th className="w-[42px] border border-gray-300 p-2 font-bold text-center no-print"></th>
             </tr>
           </thead>
           <tbody>
             {items.map((item, i) => {
-              const taxable = (Number(item.qty) || 0) * (Number(item.rate) || 0);
-              const igst = taxable * ((Number(item.tax) || 0) / 100);
-              const total = taxable + igst;
+              const amount = (Number(item.qty) || 0) * (Number(item.rate) || 0);
 
               return (
               <tr key={item.id}>
@@ -207,25 +203,35 @@ export default function InvoicePage() {
                 </td>
                 <td className="border border-gray-300 p-2"><Input type="number" value={item.qty} onChange={e => handleItemChange(item.id, 'qty', e.target.value)} className="w-full text-center editable-field" /></td>
                 <td className="border border-gray-300 p-2"><Input type="number" value={item.rate} onChange={e => handleItemChange(item.id, 'rate', e.target.value)} className="w-full text-right editable-field" /></td>
-                <td className="text-right border border-gray-300 p-2">{fmt(taxable)}</td>
-                <td className="text-right border border-gray-300 p-2">{fmt(total)}</td>
+                <td className="text-right border border-gray-300 p-2">{fmt(amount)}</td>
                 <td className="text-center border border-gray-300 p-2 no-print"><Button size="icon" variant="destructive" className="w-8 h-8" onClick={() => removeRow(item.id)}><Trash2 className="w-4 h-4" /></Button></td>
               </tr>
             )})}
           </tbody>
           <tfoot>
-            <tr className="bg-secondary">
+             <tr className="bg-secondary">
               <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">Subtotal</td>
               <td className="font-bold text-center border border-gray-300 p-2">{totals.qty}</td>
               <td className="border border-gray-300 p-2"></td>
               <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.taxable)}</td>
-              <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.total)}</td>
               <td className="border border-gray-300 p-2 no-print"></td>
+            </tr>
+            <tr className="bg-secondary">
+                <td colSpan={3} className="font-bold text-right border-gray-300 p-2 border-x">
+                    Add: IGST @ 
+                    <Input 
+                        type="number" 
+                        value={igstPercentage} 
+                        onChange={e => setIgstPercentage(parseFloat(e.target.value))} 
+                        className="w-16 text-center editable-field inline-block ml-2" 
+                    /> %
+                </td>
+                <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">{fmt(totals.igst)}</td>
+                <td className="border border-gray-300 p-2 no-print"></td>
             </tr>
             <tr className="bg-secondary">
               <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">Total</td>
               <td className="font-bold text-center border border-gray-300 p-2">{totals.qty}</td>
-              <td className="border border-gray-300 p-2"></td>
               <td className="font-bold text-right border border-gray-300 p-2"></td>
               <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.total)}</td>
               <td className="border border-gray-300 p-2 no-print"></td>
@@ -296,3 +302,4 @@ export default function InvoicePage() {
   );
 
     
+

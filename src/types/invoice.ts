@@ -3,5 +3,4 @@ export interface InvoiceItem {
   name: string;
   qty: number | string;
   rate: number | string;
-  tax: number | string;
 }
