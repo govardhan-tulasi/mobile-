@@ -281,12 +281,12 @@ export default function InvoicePage() {
             <div className="p-1.5 font-bold text-center bg-secondary border-b border-gray-300 rounded-t-md">Bank Details</div>
             <div className="p-2">
               <div className="flex gap-3">
-                <div className="grow space-y-1">
-                    <div><label className='font-semibold'>Name</label><Input value={bankName} onChange={e => setBankName(e.target.value)} className="w-full editable-field" /></div>
-                    <div><label className='font-semibold'>Branch</label><Input value={bankBranch} onChange={e => setBankBranch(e.target.value)} className="w-full editable-field" /></div>
-                    <div><label className='font-semibold'>Acc. Number</label><Input value={bankAcc} onChange={e => setBankAcc(e.target.value)} className="w-full font-code editable-field" /></div>
-                    <div><label className='font-semibold'>IFSC</label><Input value={bankIfsc} onChange={e => setBankIfsc(e.target.value)} className="w-full font-code editable-field" /></div>
-                    <div><label className='font-semibold'>UPI ID</label><Input value={bankUpi} onChange={e => setBankUpi(e.target.value)} className="w-full editable-field" /></div>
+                <div className="grow">
+                    <div className="mb-0.5"><label className='font-semibold'>Name</label><Input value={bankName} onChange={e => setBankName(e.target.value)} className="w-full editable-field" /></div>
+                    <div className="mb-0.5"><label className='font-semibold'>Branch</label><Input value={bankBranch} onChange={e => setBankBranch(e.target.value)} className="w-full editable-field" /></div>
+                    <div className="mb-0.5"><label className='font-semibold'>Acc. Number</label><Input value={bankAcc} onChange={e => setBankAcc(e.target.value)} className="w-full font-code editable-field" /></div>
+                    <div className="mb-0.5"><label className='font-semibold'>IFSC</label><Input value={bankIfsc} onChange={e => setBankIfsc(e.target.value)} className="w-full font-code editable-field" /></div>
+                    <div className="mb-0.5"><label className='font-semibold'>UPI ID</label><Input value={bankUpi} onChange={e => setBankUpi(e.target.value)} className="w-full editable-field" /></div>
                 </div>
               </div>
             </div>
@@ -330,3 +330,4 @@ export default function InvoicePage() {
     
 
     
+
