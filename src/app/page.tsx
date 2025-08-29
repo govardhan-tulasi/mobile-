@@ -129,14 +129,14 @@ export default function InvoicePage() {
             <div className="grow">
               <Input value={shopName} onChange={e => setShopName(e.target.value)} className="h-auto p-0 text-3xl font-bold border-none rounded-none font-headline text-primary focus-visible:ring-0" />
               <div className="text-gray-500 text-xs mt-1">
-                 <Input value={shopAddress} onChange={e => setShopAddress(e.target.value)} className="h-auto p-0 border-none rounded-none focus-visible:ring-0" />
-                 <Input value={shopContact} onChange={e => setShopContact(e.target.value)} className="h-auto p-0 border-none rounded-none focus-visible:ring-0" />
+                 <Input value={shopAddress} onChange={e => setShopAddress(e.target.value)} className="w-full h-auto p-0 border-none rounded-none focus-visible:ring-0" />
+                 <Input value={shopContact} onChange={e => setShopContact(e.target.value)} className="w-full h-auto p-0 border-none rounded-none focus-visible:ring-0" />
               </div>
             </div>
           </div>
         </header>
         <div className="py-2 my-2 text-center text-xs italic border-t border-b border-gray-300">
-          <Input value={slogan} onChange={e => setSlogan(e.target.value)} className="h-auto p-0 text-center border-none rounded-none focus-visible:ring-0" />
+          <Input value={slogan} onChange={e => setSlogan(e.target.value)} className="w-full h-auto p-0 text-center border-none rounded-none focus-visible:ring-0" />
         </div>
 
         <div className="grid items-center grid-cols-[1fr_auto_1fr] gap-2 p-1 px-2 my-2 border border-gray-400 rounded-md">
@@ -210,8 +210,8 @@ export default function InvoicePage() {
           </tbody>
           <tfoot>
             <tr className="bg-secondary">
-                <td colSpan={3} className="font-bold text-right border border-gray-300 p-2 border-x">
-                  <div className="flex items-center justify-end">
+                <td colSpan={3} className="font-bold text-left border border-gray-300 p-2 border-x">
+                  <div className="flex items-center justify-start">
                     Add: IGST @ 
                     <Input 
                         type="number" 
@@ -225,7 +225,7 @@ export default function InvoicePage() {
                 <td className="border border-gray-300 p-2 no-print"></td>
             </tr>
             <tr className="bg-secondary">
-              <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">Total</td>
+              <td colSpan={2} className="font-bold text-left border border-gray-300 p-2">Total</td>
               <td className="font-bold text-center border border-gray-300 p-2">{totals.qty}</td>
               <td className="font-bold text-right border border-gray-300 p-2"></td>
               <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.total)}</td>
@@ -305,3 +305,4 @@ export default function InvoicePage() {
     
 
     
+
