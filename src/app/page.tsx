@@ -126,11 +126,11 @@ export default function InvoicePage() {
                 accept="image/*"
               />
             </div>
-            <div className="grow">
-              <Input value={shopName} onChange={e => setShopName(e.target.value)} className="h-auto p-0 text-3xl font-bold border-none rounded-none font-headline text-primary focus-visible:ring-0" />
+            <div className="grow text-center">
+              <Input value={shopName} onChange={e => setShopName(e.target.value)} className="h-auto p-0 text-3xl font-bold border-none rounded-none font-headline text-primary focus-visible:ring-0 text-center" />
               <div className="text-gray-500 text-xs mt-1">
-                 <Input value={shopAddress} onChange={e => setShopAddress(e.target.value)} className="w-full h-auto p-0 border-none rounded-none focus-visible:ring-0" />
-                 <Input value={shopContact} onChange={e => setShopContact(e.target.value)} className="w-full h-auto p-0 border-none rounded-none focus-visible:ring-0" />
+                 <Input value={shopAddress} onChange={e => setShopAddress(e.target.value)} className="w-full h-auto p-0 border-none rounded-none focus-visible:ring-0 text-center" />
+                 <Input value={shopContact} onChange={e => setShopContact(e.target.value)} className="w-full h-auto p-0 border-none rounded-none focus-visible:ring-0 text-center" />
               </div>
             </div>
           </div>
@@ -306,3 +306,6 @@ export default function InvoicePage() {
 
     
 
+
+
+    
