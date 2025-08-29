@@ -184,7 +184,7 @@ export default function InvoicePage() {
         <table className="w-full border-collapse table-fixed">
           <thead>
             <tr className="bg-secondary">
-              <th className="w-[40px] border border-gray-300 p-2 font-bold text-center">#</th>
+              <th className="w-[40px] border border-gray-300 p-2 font-bold text-center">S.No</th>
               <th className="w-[280px] border border-gray-300 p-2 font-bold text-left">Description</th>
               <th className="w-[64px] border border-gray-300 p-2 font-bold text-center">Qty</th>
               <th className="w-[110px] border border-gray-300 p-2 font-bold text-center">Rate</th>
