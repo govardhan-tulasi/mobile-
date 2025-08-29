@@ -46,7 +46,8 @@ export default function InvoicePage() {
   // Items and Totals
   const [items, setItems] = useState<InvoiceItem[]>(initialItems);
   const [igstPercentage, setIgstPercentage] = useState(18);
-  const [totals, setTotals] = useState({ qty: 0, taxable: 0, igst: 0, total: 0 });
+  const [advanceAmount, setAdvanceAmount] = useState(0);
+  const [totals, setTotals] = useState({ qty: 0, taxable: 0, igst: 0, total: 0, balance: 0 });
   const [summaryInWords, setSummaryInWords] = useState('Zero Rupees Only');
   
   const [isPending, startTransition] = useTransition();
@@ -66,14 +67,15 @@ export default function InvoicePage() {
     
     const igst = sumTaxable * (Number(igstPercentage) / 100);
     const sumTotal = sumTaxable + igst;
+    const balance = sumTotal - (Number(advanceAmount) || 0);
 
-    setTotals({ qty: sumQty, taxable: sumTaxable, igst: igst, total: sumTotal });
+    setTotals({ qty: sumQty, taxable: sumTaxable, igst: igst, total: sumTotal, balance: balance });
 
     startTransition(async () => {
       const summary = await getInvoiceSummary(sumTotal);
       setSummaryInWords(summary);
     });
-  }, [items, igstPercentage]);
+  }, [items, igstPercentage, advanceAmount]);
   
   const handleItemChange = (id: string, field: keyof Omit<InvoiceItem, 'id'>, value: string | number) => {
     setItems(items.map(item => item.id === id ? { ...item, [field]: value } : item));
@@ -231,6 +233,23 @@ export default function InvoicePage() {
               <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.total)}</td>
               <td className="border border-gray-300 p-2 no-print"></td>
             </tr>
+            <tr className="bg-secondary">
+                <td colSpan={4} className="font-bold text-right border border-gray-300 p-2">Advance amount</td>
+                <td className="font-bold text-right border border-gray-300 p-2">
+                    <Input 
+                        type="number" 
+                        value={advanceAmount} 
+                        onChange={e => setAdvanceAmount(parseFloat(e.target.value) || 0)} 
+                        className="w-full text-right editable-field"
+                    />
+                </td>
+                <td className="border border-gray-300 p-2 no-print"></td>
+            </tr>
+            <tr className="bg-secondary">
+                <td colSpan={4} className="font-bold text-right border border-gray-300 p-2">Balance amount</td>
+                <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.balance)}</td>
+                <td className="border border-gray-300 p-2 no-print"></td>
+            </tr>
           </tfoot>
         </table>
 
@@ -307,5 +326,7 @@ export default function InvoicePage() {
     
 
 
+
+    
 
     
