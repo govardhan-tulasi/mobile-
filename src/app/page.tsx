@@ -185,10 +185,10 @@ export default function InvoicePage() {
           <thead>
             <tr className="bg-secondary">
               <th className="w-[40px] border border-gray-300 p-2 font-bold text-center">S.No</th>
-              <th className="w-[280px] border border-gray-300 p-2 font-bold text-left">Description</th>
+              <th className="w-[260px] border border-gray-300 p-2 font-bold text-left">Description</th>
               <th className="w-[64px] border border-gray-300 p-2 font-bold text-center">Qty</th>
               <th className="w-[110px] border border-gray-300 p-2 font-bold text-center">Rate</th>
-              <th className="w-[58px] border border-gray-300 p-2 font-bold text-center">IGST %</th>
+              <th className="w-[78px] border border-gray-300 p-2 font-bold text-center">IGST %</th>
               <th className="w-[100px] border border-gray-300 p-2 font-bold text-right">Amount</th>
               <th className="w-[100px] border border-gray-300 p-2 font-bold text-right">Total</th>
               <th className="w-[42px] border border-gray-300 p-2 font-bold text-center no-print"></th>
@@ -289,4 +289,3 @@ export default function InvoicePage() {
       </div>
     </div>
   );
-}
