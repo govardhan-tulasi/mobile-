@@ -153,29 +153,29 @@ export default function InvoicePage() {
           <div className="grid grid-cols-[2fr_1fr_1fr]">
             <div className="p-2">
               <label className="font-semibold">Name</label>
-              <Input value={custName} onChange={e => setCustName(e.target.value)} className="editable-field" />
+              <Input value={custName} onChange={e => setCustName(e.target.value)} className="w-full editable-field" />
               <label className="block mt-2 font-semibold">Address</label>
-              <Textarea value={custAddr} onChange={e => setCustAddr(e.target.value)} className="editable-field" />
+              <Textarea value={custAddr} onChange={e => setCustAddr(e.target.value)} className="w-full editable-field" />
               <div className="flex gap-4 mt-2">
                 <div className="grow">
                   <label className="font-semibold">PHONE</label>
-                  <Input value={custPhone} onChange={e => setCustPhone(e.target.value)} className="editable-field" />
+                  <Input value={custPhone} onChange={e => setCustPhone(e.target.value)} className="w-full editable-field" />
                 </div>
                 <div className="grow">
                   <label className="font-semibold">GSTIN</label>
-                  <Input value={custGST} onChange={e => setCustGST(e.target.value)} className="editable-field" />
+                  <Input value={custGST} onChange={e => setCustGST(e.target.value)} className="w-full editable-field" />
                 </div>
               </div>
               <label className="block mt-2 font-semibold">Place of Supply</label>
-              <Input value={pos} onChange={e => setPos(e.target.value)} className="editable-field" />
+              <Input value={pos} onChange={e => setPos(e.target.value)} className="w-full editable-field" />
             </div>
             <div className="p-2 border-l border-gray-300">
               <label className="font-semibold">Invoice No.</label>
-              <Input value={invNo} onChange={e => setInvNo(e.target.value)} className="editable-field" />
+              <Input value={invNo} onChange={e => setInvNo(e.target.value)} className="w-full editable-field" />
             </div>
             <div className="p-2 border-l border-gray-300">
               <label className="font-semibold">Invoice Date</label>
-              <Input type="date" value={invDate} onChange={e => setInvDate(e.target.value)} className="editable-field" />
+              <Input type="date" value={invDate} onChange={e => setInvDate(e.target.value)} className="w-full editable-field" />
             </div>
           </div>
         </div>
@@ -199,7 +199,7 @@ export default function InvoicePage() {
               <tr key={item.id}>
                 <td className="text-center border border-gray-300 p-2">{i + 1}</td>
                 <td className="border border-gray-300 p-2">
-                  <Textarea value={item.name} onChange={e => handleItemChange(item.id, 'name', e.target.value)} placeholder="Item name" className="p-1 text-sm editable-field" rows={1} />
+                  <Textarea value={item.name} onChange={e => handleItemChange(item.id, 'name', e.target.value)} placeholder="Item name" className="w-full p-1 text-sm editable-field" rows={1} />
                 </td>
                 <td className="border border-gray-300 p-2"><Input type="number" value={item.qty} onChange={e => handleItemChange(item.id, 'qty', e.target.value)} className="w-full text-center editable-field" /></td>
                 <td className="border border-gray-300 p-2"><Input type="number" value={item.rate} onChange={e => handleItemChange(item.id, 'rate', e.target.value)} className="w-full text-right editable-field" /></td>
@@ -217,7 +217,7 @@ export default function InvoicePage() {
                         type="number" 
                         value={igstPercentage} 
                         onChange={e => setIgstPercentage(parseFloat(e.target.value) || 0)} 
-                        className="w-12 text-center editable-field inline-block ml-2 mr-1 h-auto p-1" 
+                        className="w-16 text-center editable-field inline-block ml-2 mr-1 h-auto p-1" 
                     /> %
                   </div>
                 </td>
@@ -263,11 +263,11 @@ export default function InvoicePage() {
             <div className="p-2">
               <div className="flex gap-3">
                 <div className="grow space-y-2">
-                    <div><label className='font-semibold'>Name</label><Input value={bankName} onChange={e => setBankName(e.target.value)} className="editable-field" /></div>
-                    <div><label className='font-semibold'>Branch</label><Input value={bankBranch} onChange={e => setBankBranch(e.target.value)} className="editable-field" /></div>
-                    <div><label className='font-semibold'>Acc. Number</label><Input value={bankAcc} onChange={e => setBankAcc(e.target.value)} className="editable-field font-code" /></div>
-                    <div><label className='font-semibold'>IFSC</label><Input value={bankIfsc} onChange={e => setBankIfsc(e.target.value)} className="editable-field font-code" /></div>
-                    <div><label className='font-semibold'>UPI ID</label><Input value={bankUpi} onChange={e => setBankUpi(e.target.value)} className="editable-field" /></div>
+                    <div><label className='font-semibold'>Name</label><Input value={bankName} onChange={e => setBankName(e.target.value)} className="w-full editable-field" /></div>
+                    <div><label className='font-semibold'>Branch</label><Input value={bankBranch} onChange={e => setBankBranch(e.target.value)} className="w-full editable-field" /></div>
+                    <div><label className='font-semibold'>Acc. Number</label><Input value={bankAcc} onChange={e => setBankAcc(e.target.value)} className="w-full font-code editable-field" /></div>
+                    <div><label className='font-semibold'>IFSC</label><Input value={bankIfsc} onChange={e => setBankIfsc(e.target.value)} className="w-full font-code editable-field" /></div>
+                    <div><label className='font-semibold'>UPI ID</label><Input value={bankUpi} onChange={e => setBankUpi(e.target.value)} className="w-full editable-field" /></div>
                 </div>
               </div>
             </div>

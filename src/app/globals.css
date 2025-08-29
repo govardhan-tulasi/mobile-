@@ -85,7 +85,7 @@
 
 @layer utilities {
   .editable-field {
-    @apply font-sans w-full rounded border border-dashed border-gray-300 bg-white px-1.5 py-1 box-border;
+    @apply font-sans rounded border border-dashed border-gray-300 bg-white px-1.5 py-1 box-border;
   }
   .editable-field-no-border {
     @apply editable-field border-none bg-transparent;
