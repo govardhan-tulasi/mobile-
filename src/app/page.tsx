@@ -188,7 +188,6 @@ export default function InvoicePage() {
               <th className="w-[200px] border border-gray-300 p-2 font-bold text-left">Description</th>
               <th className="w-[64px] border border-gray-300 p-2 font-bold text-center">Qty</th>
               <th className="w-[110px] border border-gray-300 p-2 font-bold text-center">Rate</th>
-              <th className="w-[78px] border border-gray-300 p-2 font-bold text-center">IGST %</th>
               <th className="w-[100px] border border-gray-300 p-2 font-bold text-right">Amount</th>
               <th className="w-[100px] border border-gray-300 p-2 font-bold text-right">Total</th>
               <th className="w-[42px] border border-gray-300 p-2 font-bold text-center no-print"></th>
@@ -208,8 +207,7 @@ export default function InvoicePage() {
                 </td>
                 <td className="border border-gray-300 p-2"><Input type="number" value={item.qty} onChange={e => handleItemChange(item.id, 'qty', e.target.value)} className="w-full text-center editable-field" /></td>
                 <td className="border border-gray-300 p-2"><Input type="number" value={item.rate} onChange={e => handleItemChange(item.id, 'rate', e.target.value)} className="w-full text-right editable-field" /></td>
-                <td className="border border-gray-300 p-2"><Input type="number" value={item.tax} onChange={e => handleItemChange(item.id, 'tax', e.target.value)} className="w-full text-center editable-field" /></td>
-                <td className="text-right border border-gray-300 p-2">{fmt(igst)}</td>
+                <td className="text-right border border-gray-300 p-2">{fmt(taxable)}</td>
                 <td className="text-right border border-gray-300 p-2">{fmt(total)}</td>
                 <td className="text-center border border-gray-300 p-2 no-print"><Button size="icon" variant="destructive" className="w-8 h-8" onClick={() => removeRow(item.id)}><Trash2 className="w-4 h-4" /></Button></td>
               </tr>
@@ -217,11 +215,18 @@ export default function InvoicePage() {
           </tbody>
           <tfoot>
             <tr className="bg-secondary">
+              <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">Subtotal</td>
+              <td className="font-bold text-center border border-gray-300 p-2">{totals.qty}</td>
+              <td className="border border-gray-300 p-2"></td>
+              <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.taxable)}</td>
+              <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.total)}</td>
+              <td className="border border-gray-300 p-2 no-print"></td>
+            </tr>
+            <tr className="bg-secondary">
               <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">Total</td>
               <td className="font-bold text-center border border-gray-300 p-2">{totals.qty}</td>
               <td className="border border-gray-300 p-2"></td>
               <td className="font-bold text-right border border-gray-300 p-2"></td>
-              <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.igst)}</td>
               <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.total)}</td>
               <td className="border border-gray-300 p-2 no-print"></td>
             </tr>
