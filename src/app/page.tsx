@@ -217,7 +217,7 @@ export default function InvoicePage() {
                         type="number" 
                         value={igstPercentage} 
                         onChange={e => setIgstPercentage(parseFloat(e.target.value) || 0)} 
-                        className="w-16 text-center editable-field inline-block ml-2 mr-1 h-auto p-1" 
+                        className="w-12 text-center editable-field inline-block ml-2 mr-1 h-auto p-1" 
                     /> %
                   </div>
                 </td>
@@ -299,6 +299,8 @@ export default function InvoicePage() {
     
 
 
+
+    
 
     
 
