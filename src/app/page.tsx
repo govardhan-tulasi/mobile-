@@ -104,11 +104,11 @@ export default function InvoicePage() {
   };
 
   return (
-    <div className="bg-white text-black">
-      <div className="A4 shadow-lg border border-gray-200">
-        <header className="flex items-center gap-4 border-b-2 border-black pb-2.5 mb-2">
-          <div className="flex items-center gap-3 grow">
-            <div className="relative group/logo w-[130px] h-[60px]">
+    <div className="bg-gray-100 text-gray-800 font-body">
+      <div className="A4 bg-white shadow-lg border border-gray-200">
+        <header className="flex items-center gap-4 border-b-2 border-gray-800 pb-2.5 mb-2">
+          <div className="flex items-center gap-4 grow">
+            <div className="relative group/logo w-[130px] h-[70px]">
               <Image id="logo" alt="Logo" src={logo} fill style={{ objectFit: 'contain' }} data-ai-hint="logo placeholder" />
               <Button
                 size="icon"
@@ -128,54 +128,54 @@ export default function InvoicePage() {
               />
             </div>
             <div className="grow">
-              <Input value={shopName} onChange={e => setShopName(e.target.value)} className="h-auto p-0 text-2xl font-bold border-none rounded-none font-headline text-primary focus-visible:ring-0" />
-              <div className="text-gray-600 text-[12px]">
+              <Input value={shopName} onChange={e => setShopName(e.target.value)} className="h-auto p-0 text-3xl font-bold border-none rounded-none font-headline text-primary focus-visible:ring-0" />
+              <div className="text-gray-500 text-xs mt-1">
                  <Input value={shopAddress} onChange={e => setShopAddress(e.target.value)} className="h-auto p-0 border-none rounded-none focus-visible:ring-0" />
                  <Input value={shopContact} onChange={e => setShopContact(e.target.value)} className="h-auto p-0 border-none rounded-none focus-visible:ring-0" />
               </div>
             </div>
           </div>
         </header>
-        <div className="py-1.5 my-1.5 text-center text-xs border-t border-b border-black">
+        <div className="py-2 my-2 text-center text-xs italic border-t border-b border-gray-300">
           <Input value={slogan} onChange={e => setSlogan(e.target.value)} className="h-auto p-0 text-center border-none rounded-none focus-visible:ring-0" />
         </div>
 
-        <div className="grid items-center grid-cols-[1fr_auto_1fr] gap-2 p-1 px-2 my-2 border border-black">
+        <div className="grid items-center grid-cols-[1fr_auto_1fr] gap-2 p-1 px-2 my-2 border border-gray-400 rounded-md">
           <div className="flex items-center text-sm">
-            <b className="font-bold">GSTIN :</b>
-            <Input id="gstin" value={gstin} onChange={e => setGstin(e.target.value)} className="h-auto p-0 pl-1 border-none rounded-none editable-field-no-border focus-visible:ring-0" />
+            <b className="font-semibold">GSTIN:</b>
+            <Input id="gstin" value={gstin} onChange={e => setGstin(e.target.value)} className="h-auto p-0 pl-2 font-code border-none rounded-none editable-field-no-border focus-visible:ring-0" />
           </div>
-          <div className="text-lg font-extrabold tracking-wide text-center font-headline text-primary">TAX INVOICE</div>
-          <div className="text-xs font-bold text-right">ORIGINAL FOR RECIPIENT</div>
+          <div className="text-xl font-extrabold tracking-wider text-center font-headline text-primary">TAX INVOICE</div>
+          <div className="text-xs font-bold text-right text-gray-600">ORIGINAL FOR RECIPIENT</div>
         </div>
 
-        <div className="mb-2 border border-black">
-          <div className="p-1 font-bold text-center bg-blue-100 border-b border-black">Customer Detail</div>
+        <div className="mb-2 border border-gray-300 rounded-md">
+          <div className="p-1.5 font-bold text-center bg-secondary border-b border-gray-300 rounded-t-md">Customer Detail</div>
           <div className="grid grid-cols-[2fr_1fr_1fr]">
-            <div className="p-1.5">
-              <label className="font-bold">Name</label>
+            <div className="p-2">
+              <label className="font-semibold">Name</label>
               <Input value={custName} onChange={e => setCustName(e.target.value)} className="editable-field" />
-              <label className="block mt-1.5 font-bold">Address</label>
+              <label className="block mt-2 font-semibold">Address</label>
               <Textarea value={custAddr} onChange={e => setCustAddr(e.target.value)} className="editable-field" />
-              <div className="flex gap-4 mt-1.5">
+              <div className="flex gap-4 mt-2">
                 <div className="grow">
-                  <label className="font-bold">PHONE</label>
+                  <label className="font-semibold">PHONE</label>
                   <Input value={custPhone} onChange={e => setCustPhone(e.target.value)} className="editable-field" />
                 </div>
                 <div className="grow">
-                  <label className="font-bold">GSTIN</label>
+                  <label className="font-semibold">GSTIN</label>
                   <Input value={custGST} onChange={e => setCustGST(e.target.value)} className="editable-field" />
                 </div>
               </div>
-              <label className="block mt-1.5 font-bold">Place of Supply</label>
+              <label className="block mt-2 font-semibold">Place of Supply</label>
               <Input value={pos} onChange={e => setPos(e.target.value)} className="editable-field" />
             </div>
-            <div className="p-1.5 border-l border-black">
-              <label className="font-bold">Invoice No.</label>
+            <div className="p-2 border-l border-gray-300">
+              <label className="font-semibold">Invoice No.</label>
               <Input value={invNo} onChange={e => setInvNo(e.target.value)} className="editable-field" />
             </div>
-            <div className="p-1.5 border-l border-black">
-              <label className="font-bold">Invoice Date</label>
+            <div className="p-2 border-l border-gray-300">
+              <label className="font-semibold">Invoice Date</label>
               <Input type="date" value={invDate} onChange={e => setInvDate(e.target.value)} className="editable-field" />
             </div>
           </div>
@@ -183,15 +183,15 @@ export default function InvoicePage() {
 
         <table className="w-full border-collapse table-fixed">
           <thead>
-            <tr className="bg-blue-100">
-              <th className="w-[34px] border border-black p-1.5 font-bold text-center">Sr. No.</th>
-              <th className="w-[250px] border border-black p-1.5 font-bold text-center">Description</th>
-              <th className="w-[64px] border border-black p-1.5 font-bold text-center">Qty</th>
-              <th className="w-[110px] border border-black p-1.5 font-bold text-center">Rate</th>
-              <th className="w-[58px] border border-black p-1.5 font-bold text-center">IGST %</th>
-              <th className="w-[100px] border border-black p-1.5 font-bold text-center">Amount</th>
-              <th className="w-[100px] border border-black p-1.5 font-bold text-center">Total</th>
-              <th className="w-[42px] border border-black p-1.5 font-bold text-center no-print"></th>
+            <tr className="bg-secondary">
+              <th className="w-[40px] border border-gray-300 p-2 font-bold text-center">#</th>
+              <th className="w-[280px] border border-gray-300 p-2 font-bold text-left">Description</th>
+              <th className="w-[64px] border border-gray-300 p-2 font-bold text-center">Qty</th>
+              <th className="w-[110px] border border-gray-300 p-2 font-bold text-center">Rate</th>
+              <th className="w-[58px] border border-gray-300 p-2 font-bold text-center">IGST %</th>
+              <th className="w-[100px] border border-gray-300 p-2 font-bold text-right">Amount</th>
+              <th className="w-[100px] border border-gray-300 p-2 font-bold text-right">Total</th>
+              <th className="w-[42px] border border-gray-300 p-2 font-bold text-center no-print"></th>
             </tr>
           </thead>
           <tbody>
@@ -202,84 +202,84 @@ export default function InvoicePage() {
 
               return (
               <tr key={item.id}>
-                <td className="text-center border border-black p-1.5">{i + 1}</td>
-                <td className="border border-black p-1.5">
+                <td className="text-center border border-gray-300 p-2">{i + 1}</td>
+                <td className="border border-gray-300 p-2">
                   <Textarea value={item.name} onChange={e => handleItemChange(item.id, 'name', e.target.value)} placeholder="Item name" className="p-1 text-sm editable-field" rows={1} />
                 </td>
-                <td className="border border-black p-1.5"><Input type="number" value={item.qty} onChange={e => handleItemChange(item.id, 'qty', e.target.value)} className="w-full text-center editable-field" /></td>
-                <td className="border border-black p-1.5"><Input type="number" value={item.rate} onChange={e => handleItemChange(item.id, 'rate', e.target.value)} className="w-full text-right editable-field" /></td>
-                <td className="border border-black p-1.5"><Input type="number" value={item.tax} onChange={e => handleItemChange(item.id, 'tax', e.target.value)} className="w-full text-center editable-field" /></td>
-                <td className="text-right border border-black p-1.5">{fmt(igst)}</td>
-                <td className="text-right border border-black p-1.5">{fmt(total)}</td>
-                <td className="text-center border border-black p-1.5 no-print"><Button size="icon" variant="destructive" className="w-8 h-8" onClick={() => removeRow(item.id)}><Trash2 className="w-4 h-4" /></Button></td>
+                <td className="border border-gray-300 p-2"><Input type="number" value={item.qty} onChange={e => handleItemChange(item.id, 'qty', e.target.value)} className="w-full text-center editable-field" /></td>
+                <td className="border border-gray-300 p-2"><Input type="number" value={item.rate} onChange={e => handleItemChange(item.id, 'rate', e.target.value)} className="w-full text-right editable-field" /></td>
+                <td className="border border-gray-300 p-2"><Input type="number" value={item.tax} onChange={e => handleItemChange(item.id, 'tax', e.target.value)} className="w-full text-center editable-field" /></td>
+                <td className="text-right border border-gray-300 p-2">{fmt(igst)}</td>
+                <td className="text-right border border-gray-300 p-2">{fmt(total)}</td>
+                <td className="text-center border border-gray-300 p-2 no-print"><Button size="icon" variant="destructive" className="w-8 h-8" onClick={() => removeRow(item.id)}><Trash2 className="w-4 h-4" /></Button></td>
               </tr>
             )})}
           </tbody>
           <tfoot>
-            <tr>
-              <td colSpan={2} className="font-bold text-right border border-black p-1.5">Total</td>
-              <td className="font-bold text-center border border-black p-1.5">{totals.qty}</td>
-              <td className="border border-black p-1.5"></td>
-              <td className="font-bold text-right border border-black p-1.5"></td>
-              <td className="font-bold text-right border border-black p-1.5">{fmt(totals.igst)}</td>
-              <td className="font-bold text-right border border-black p-1.5">{fmt(totals.total)}</td>
-              <td className="border border-black p-1.5 no-print"></td>
+            <tr className="bg-secondary">
+              <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">Total</td>
+              <td className="font-bold text-center border border-gray-300 p-2">{totals.qty}</td>
+              <td className="border border-gray-300 p-2"></td>
+              <td className="font-bold text-right border border-gray-300 p-2"></td>
+              <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.igst)}</td>
+              <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.total)}</td>
+              <td className="border border-gray-300 p-2 no-print"></td>
             </tr>
           </tfoot>
         </table>
 
-        <div className="flex gap-2 my-2.5 no-print">
+        <div className="flex gap-2 my-4 no-print">
           <Button onClick={addRow}><Plus className="w-4 h-4 mr-2" />Add Item</Button>
-          <Button onClick={handlePrint} variant="secondary"><Printer className="w-4 h-4 mr-2" />Print</Button>
+          <Button onClick={handlePrint} variant="outline"><Printer className="w-4 h-4 mr-2" />Print</Button>
         </div>
         
-        <div className="grid grid-cols-[1fr_330px] border border-black mt-2">
-            <div className="p-1.5 border-r border-black">
+        <div className="grid grid-cols-[1fr_330px] border border-gray-300 rounded-md mt-2">
+            <div className="p-2 border-r border-gray-300">
                 <div className="mb-1.5 font-bold text-center">Total in words</div>
-                <div id="inWords" className="text-sm">{isPending ? 'Calculating...' : summaryInWords}</div>
+                <div id="inWords" className="text-sm font-semibold">{isPending ? 'Calculating...' : summaryInWords}</div>
             </div>
             <div className="p-0">
                 <table className="w-full">
                     <tbody>
-                        <tr><td className="border-b border-black p-1.5">Taxable Amount</td><td id="txTaxable" className="text-right border-b border-black p-1.5">{fmt(totals.taxable)}</td></tr>
-                        <tr><td className="border-b border-black p-1.5">Add : IGST</td><td id="txIGST" className="text-right border-b border-black p-1.5">{fmt(totals.igst)}</td></tr>
-                        <tr><td className="border-b border-black p-1.5">Total Tax</td><td id="txTotalTax" className="text-right border-b border-black p-1.5">{fmt(totals.igst)}</td></tr>
-                        <tr><td className="font-bold text-lg p-1.5">Total Amount After Tax</td><td id="txGrand" className="text-right font-bold text-lg p-1.5">{fmt(totals.total)}</td></tr>
-                        <tr><td className="text-gray-500 p-1.5 text-xs">(E. & O.E.)</td><td></td></tr>
+                        <tr><td className="border-b border-gray-300 p-2">Taxable Amount</td><td id="txTaxable" className="text-right border-b border-gray-300 p-2">{fmt(totals.taxable)}</td></tr>
+                        <tr><td className="border-b border-gray-300 p-2">Add: IGST</td><td id="txIGST" className="text-right border-b border-gray-300 p-2">{fmt(totals.igst)}</td></tr>
+                        <tr><td className="border-b border-gray-300 p-2">Total Tax</td><td id="txTotalTax" className="text-right border-b border-gray-300 p-2">{fmt(totals.igst)}</td></tr>
+                        <tr><td className="font-bold text-lg p-2">Total Amount After Tax</td><td id="txGrand" className="text-right font-bold text-lg p-2">{fmt(totals.total)}</td></tr>
+                        <tr><td className="text-gray-500 p-2 text-xs">(E. & O.E.)</td><td></td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 mt-2">
-          <div className="border border-black">
-            <div className="p-1 font-bold text-center bg-blue-100 border-b border-black">Bank Details</div>
-            <div className="p-1.5">
+        <div className="grid grid-cols-2 gap-4 mt-2">
+          <div className="border border-gray-300 rounded-md">
+            <div className="p-1.5 font-bold text-center bg-secondary border-b border-gray-300 rounded-t-md">Bank Details</div>
+            <div className="p-2">
               <div className="flex gap-3">
-                <div className="grow">
-                    <div><label className='font-bold'>Name</label><Input value={bankName} onChange={e => setBankName(e.target.value)} className="editable-field" /></div>
-                    <div className="mt-1.5"><label className='font-bold'>Branch</label><Input value={bankBranch} onChange={e => setBankBranch(e.target.value)} className="editable-field" /></div>
-                    <div className="mt-1.5"><label className='font-bold'>Acc. Number</label><Input value={bankAcc} onChange={e => setBankAcc(e.target.value)} className="editable-field font-code" /></div>
-                    <div className="mt-1.5"><label className='font-bold'>IFSC</label><Input value={bankIfsc} onChange={e => setBankIfsc(e.target.value)} className="editable-field font-code" /></div>
-                    <div className="mt-1.5"><label className='font-bold'>UPI ID</label><Input value={bankUpi} onChange={e => setBankUpi(e.target.value)} className="editable-field" /></div>
+                <div className="grow space-y-2">
+                    <div><label className='font-semibold'>Name</label><Input value={bankName} onChange={e => setBankName(e.target.value)} className="editable-field" /></div>
+                    <div><label className='font-semibold'>Branch</label><Input value={bankBranch} onChange={e => setBankBranch(e.target.value)} className="editable-field" /></div>
+                    <div><label className='font-semibold'>Acc. Number</label><Input value={bankAcc} onChange={e => setBankAcc(e.target.value)} className="editable-field font-code" /></div>
+                    <div><label className='font-semibold'>IFSC</label><Input value={bankIfsc} onChange={e => setBankIfsc(e.target.value)} className="editable-field font-code" /></div>
+                    <div><label className='font-semibold'>UPI ID</label><Input value={bankUpi} onChange={e => setBankUpi(e.target.value)} className="editable-field" /></div>
                 </div>
               </div>
             </div>
           </div>
-          <div className="border border-black">
-            <div className="p-1 font-bold text-center bg-blue-100 border-b border-black">For {shopName}</div>
-            <div className="p-1.5 min-h-[130px] flex flex-col justify-between">
+          <div className="border border-gray-300 rounded-md">
+            <div className="p-1.5 font-bold text-center bg-secondary border-b border-gray-300 rounded-t-md">For {shopName}</div>
+            <div className="p-2 min-h-[140px] flex flex-col justify-between">
               <div className="text-xs text-center text-gray-500">
                 Certified that the particulars given above are true and correct.
               </div>
-              <div className="pt-1.5 mt-9 text-xs text-center border-t border-black">Authorised Signatory</div>
+              <div className="pt-2 mt-9 text-xs text-center border-t border-gray-400">Authorised Signatory</div>
             </div>
           </div>
         </div>
         
-        <div className="mt-2 border border-black">
-          <div className="p-1 font-bold text-center bg-blue-100 border-b border-black">Terms and Conditions</div>
-          <div className="p-1.5 text-xs">
+        <div className="mt-2 border border-gray-300 rounded-md">
+          <div className="p-1.5 font-bold text-center bg-secondary border-b border-gray-300 rounded-t-md">Terms and Conditions</div>
+          <div className="p-2 text-xs">
             Subject to Maharashtra Junction.<br/>
             Our Responsibility Ceases as soon as goods leaves our Premises.<br/>
             Goods once sold will not taken back.<br/>
