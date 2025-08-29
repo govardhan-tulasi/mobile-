@@ -209,20 +209,13 @@ export default function InvoicePage() {
             )})}
           </tbody>
           <tfoot>
-             <tr className="bg-secondary">
-              <td colSpan={2} className="font-bold text-right border border-gray-300 p-2">Subtotal</td>
-              <td className="font-bold text-center border border-gray-300 p-2">{totals.qty}</td>
-              <td className="border border-gray-300 p-2"></td>
-              <td className="font-bold text-right border border-gray-300 p-2">{fmt(totals.taxable)}</td>
-              <td className="border border-gray-300 p-2 no-print"></td>
-            </tr>
             <tr className="bg-secondary">
-                <td colSpan={3} className="font-bold text-right border-gray-300 p-2 border-x">
+                <td colSpan={3} className="font-bold text-right border border-gray-300 p-2 border-x">
                     Add: IGST @ 
                     <Input 
                         type="number" 
                         value={igstPercentage} 
-                        onChange={e => setIgstPercentage(parseFloat(e.target.value))} 
+                        onChange={e => setIgstPercentage(parseFloat(e.target.value) || 0)} 
                         className="w-16 text-center editable-field inline-block ml-2" 
                     /> %
                 </td>
@@ -303,3 +296,6 @@ export default function InvoicePage() {
 
     
 
+
+
+    
